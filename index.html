@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Pelo Mundo Agência de Viagens">
+<meta property="og:title" content="Pelo Mundo Viagens | Agência de viagens em Niterói">
 <meta property="og:description" content="Roteiro, reservas e acompanhamento durante toda a viagem. Você só aproveita.">
 <meta property="og:image" content="https://pelomundoviagens.com/img/og.jpg">
 <meta property="og:url" content="https://pelomundoviagens.com/">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;500;600;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TravelAgency","name":"Pelo Mundo Agência de Viagens","url":"https://pelomundoviagens.com/","logo":"https://pelomundoviagens.com/img/logo.png","sameAs":["https://www.youtube.com/@mendes.pelomundo"],"areaServed":"BR","telephone":"+55-21-99519-4597","email":"contato@pelomundoviagens.com"}
+[{"@context":"https://schema.org","@type":"TravelAgency","@id":"https://pelomundoviagens.com/#agencia","name":"Pelo Mundo Viagens","alternateName":"Pelo Mundo Agência de Viagens","legalName":"Pelo Mundo Travel Ltda","taxID":"49.637.152/0001-99","url":"https://pelomundoviagens.com/","logo":"https://pelomundoviagens.com/img/logo.png","image":"https://pelomundoviagens.com/img/og.jpg","description":"Agência de viagens em Niterói: viagens sob medida, em família e caravanas cristãs.","telephone":"+55-21-99519-4597","email":"contato@pelomundoviagens.com","foundingDate":"2023","founder":{"@type":"Person","name":"Izabella Mendes"},"address":{"@type":"PostalAddress","addressLocality":"Niterói","addressRegion":"RJ","addressCountry":"BR"},"areaServed":{"@type":"Country","name":"Brasil"},"sameAs":["https://www.youtube.com/@mendes.pelomundo"]},{"@context":"https://schema.org","@type":"WebSite","name":"Pelo Mundo Viagens","url":"https://pelomundoviagens.com/","inLanguage":"pt-BR"}]
 </script>
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -29,14 +29,17 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Pelo Mundo Agência de Viagens, início"><img src="img/logo.png" width="160" height="38" alt="Pelo Mundo Agência de Viagens"></a>
+    <a class="brand" href="#" aria-label="Pelo Mundo Agência de Viagens, início"><img src="img/logo.webp" width="160" height="38" alt="Pelo Mundo Agência de Viagens"></a>
     <nav class="main" aria-label="Principal">
-      <a href="#caravana">Caravana 2027</a>
-      <a href="#pacotes">Pacotes</a>
-      <a href="#depoimentos">Avaliações</a>
-      <a href="#quem">Quem somos</a>
-      <a href="#canal">Dicas de viagem</a>
+      <div class="links" id="menu">
+        <a href="#caravana">Caravana 2027</a>
+        <a href="#pacotes">Pacotes</a>
+        <a href="#depoimentos">Avaliações</a>
+        <a href="#quem">Quem somos</a>
+        <a href="#canal">Dicas de viagem</a>
+      </div>
       <a class="btn btn-coral" href="#contato" data-wa="Oi, Izabella! Vim pelo site e quero conversar sobre uma viagem.">Falar com a Izabella</a>
+      <button class="menu-bt" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </nav>
   </div>
 </header>
@@ -47,7 +50,7 @@
 <div class="hero">
   <div class="wrap">
     <div>
-      <h1>Você <em>só aproveita</em>. O resto é com a gente.</h1>
+      <h1><span class="eyebrow">Agência de viagens em Niterói</span>Você <em>só aproveita</em>. O resto é com a gente.</h1>
       <p class="lead">Eu sou a Izabella. Monto o roteiro, cuido de voos, hotéis e passeios e fico por perto durante toda a viagem, para você embarcar com tudo resolvido.</p>
       <div class="actions">
         <a class="btn btn-coral" href="#pacotes">Ver pacotes
@@ -56,9 +59,9 @@
       </div>
       <div class="proof">
         <div class="dots" aria-hidden="true">
-          <span style="background-image:url(img/iz-capadocia.jpg)"></span>
-          <span style="background-image:url(img/iz-frankfurt.jpg)"></span>
-          <span style="background-image:url(img/iz-tower-bridge.jpg)"></span>
+          <span style="background-image:url(img/iz-capadocia-mini.webp)"></span>
+          <span style="background-image:url(img/iz-frankfurt-mini.webp)"></span>
+          <span style="background-image:url(img/iz-tower-bridge-mini.webp)"></span>
         </div>
         <span>Agência registrada no Cadastur, atendendo desde 2023</span>
       </div>
@@ -69,9 +72,9 @@
         <path d="M20 500 C 120 420, 60 300, 200 260 S 420 220, 470 40" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
         <g transform="translate(470 40) rotate(-24)"><path d="M0 0l-22 9 4 3-9 6 3 2 10-4 4 9 3-1-1-10 10-5z" fill="#f2b84b"/></g>
       </svg>
-      <figure class="pol a"><img src="img/iz-arco-triunfo.jpg" width="666" height="1182" alt="Izabella diante do Arco do Triunfo, em Paris" style="object-position:50% 70%"><figcaption>Paris</figcaption></figure>
-      <figure class="pol b"><img src="img/iz-mesquita-azul.jpg" width="666" height="1182" alt="Izabella dentro da Mesquita Azul, em Istambul" style="object-position:50% 45%"><figcaption>Istambul</figcaption></figure>
-      <figure class="pol c"><img src="img/iz-londres-eye.jpg" width="666" height="1182" alt="Izabella em Londres, com a London Eye ao fundo" style="object-position:50% 40%"><figcaption>Londres</figcaption></figure>
+      <figure class="pol a"><img src="img/iz-arco-triunfo.webp" width="666" height="1182" alt="Izabella diante do Arco do Triunfo, em Paris" style="object-position:50% 70%"><figcaption>Paris</figcaption></figure>
+      <figure class="pol b"><img src="img/iz-mesquita-azul.webp" width="666" height="1182" alt="Izabella dentro da Mesquita Azul, em Istambul" style="object-position:50% 45%"><figcaption>Istambul</figcaption></figure>
+      <figure class="pol c"><img src="img/iz-londres-eye.webp" width="666" height="1182" alt="Izabella em Londres, com a London Eye ao fundo" style="object-position:50% 40%"><figcaption>Londres</figcaption></figure>
       <svg class="selo" viewBox="0 0 130 130" aria-hidden="true">
         <defs><path id="circ" d="M65 65 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0"/></defs>
         <circle cx="65" cy="65" r="61" fill="#f2b84b" stroke="#14202b" stroke-width="2.5"/>
@@ -96,7 +99,7 @@
 <!-- CARAVANA -->
 <section id="caravana" class="carav">
   <div class="wrap">
-    <div class="carav-foto" aria-hidden="true"><img src="img/iz-mesquita-azul.jpg" width="666" height="1182" alt="" loading="lazy"><span>Mesquita Azul, Istambul</span></div>
+    <div class="carav-foto" aria-hidden="true"><img src="img/iz-mesquita-azul.webp" width="666" height="1182" alt="" loading="lazy"><span>Mesquita Azul, Istambul</span></div>
     <div class="carav-txt rev">
       <div class="kicker">Caravana 2027 · vagas limitadas</div>
       <h2>Turquia: as sete igrejas do Apocalipse.</h2>
@@ -180,7 +183,7 @@
 <section id="quem" class="quem">
   <div class="wrap">
     <div class="foto rev">
-      <img src="img/iz-buenos-aires.jpg" width="768" height="1024" loading="lazy" alt="Izabella em Buenos Aires, com o rio ao fundo" style="object-position:50% 80%">
+      <img src="img/iz-buenos-aires.webp" width="768" height="1024" loading="lazy" alt="Izabella em Buenos Aires, com o rio ao fundo" style="object-position:50% 80%">
       <div class="bilhete">Quem responde no WhatsApp sou eu mesma.</div>
     </div>
     <div class="rev">
@@ -246,27 +249,27 @@
     </div>
     <div class="canal-grid">
       <a class="vid big rev" href="https://www.youtube.com/watch?v=xz2qLPICJl4" target="_blank" rel="noopener">
-        <img src="img/amalfi.jpg" width="1100" height="619" loading="lazy" alt="Izabella e Tiago de Vespa na Costa Amalfitana">
+        <img src="img/amalfi.webp" width="1100" height="619" loading="lazy" alt="Izabella e Tiago de Vespa na Costa Amalfitana">
         <span class="v">9,3 mil visualizações</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
         <span class="t">O que ninguém te conta sobre a Costa Amalfitana de Vespa</span>
       </a>
       <a class="vid rev" href="https://www.youtube.com/watch?v=fqIWw6xlW48" target="_blank" rel="noopener">
-        <img src="img/roma.jpg" width="1100" height="619" loading="lazy" alt="Izabella e Tiago em Roma">
+        <img src="img/roma.webp" width="1100" height="619" loading="lazy" alt="Izabella e Tiago em Roma">
         <span class="v">3,9 mil</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
         <span class="t">Roma em 1 dia: audiência com o Papa e Fontana di Trevi</span>
       </a>
       <a class="vid rev" href="https://www.youtube.com/watch?v=1SYv6cMjcaM" target="_blank" rel="noopener">
-        <img src="img/capri.jpg" width="1100" height="619" loading="lazy" alt="Izabella e Tiago em Capri">
+        <img src="img/capri.webp" width="1100" height="619" loading="lazy" alt="Izabella e Tiago em Capri">
         <span class="v">2,1 mil</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
         <span class="t">Capri é linda, mas tem um problema sério</span>
       </a>
       <a class="vid rev" href="https://www.youtube.com/watch?v=grPDcegu4j0" target="_blank" rel="noopener">
-        <img src="img/napoles.jpg" width="1100" height="619" loading="lazy" alt="Izabella e Tiago em Nápoles com pizza e o Vesúvio ao fundo">
+        <img src="img/napoles.webp" width="1100" height="619" loading="lazy" alt="Izabella e Tiago em Nápoles com pizza e o Vesúvio ao fundo">
         <span class="v">1 mil</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
         <span class="t">Nápoles: do caos do Maradona ao topo do vulcão</span>
       </a>
       <a class="vid rev" href="https://www.youtube.com/watch?v=G16g1Eu99dA" target="_blank" rel="noopener">
-        <img src="img/arraial.jpg" width="1100" height="619" loading="lazy" alt="Izabella na praia de Arraial d'Ajuda">
+        <img src="img/arraial.webp" width="1100" height="619" loading="lazy" alt="Izabella na praia de Arraial d'Ajuda">
         <span class="v">Novo</span><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
         <span class="t">Arraial d'Ajuda: como chegar, quanto custa e o que fazer</span>
       </a>
@@ -282,7 +285,7 @@
 
 <footer>
   <div class="wrap">
-    <img src="img/logo.png" width="190" height="44" alt="Pelo Mundo Agência de Viagens" loading="lazy">
+    <img src="img/logo.webp" width="190" height="44" alt="Pelo Mundo Agência de Viagens" loading="lazy">
     <nav aria-label="Rodapé">
       <a href="caravana-turquia.html">Caravana 2027</a><a href="pacotes.html">Pacotes</a><a href="#depoimentos">Avaliações</a><a href="#quem">Quem somos</a>
       <a href="https://www.youtube.com/@mendes.pelomundo" target="_blank" rel="noopener">YouTube</a>
