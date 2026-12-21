@@ -200,7 +200,6 @@ footer .fim{width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:24
 }
 @media(max-width:640px){
   body{font-size:16.5px}
-  nav.main a:not(.btn){display:none}
   .brand img{height:32px}
   .pol.a{width:210px;height:250px}.pol.b{width:220px;height:240px}.pol.c{width:185px;height:230px;left:22%}
   .pol figcaption{font-size:21px}.pol{padding:9px 9px 42px}
@@ -349,3 +348,26 @@ footer .fim{width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:24
   .busca .n{margin-left:0}
 }
 
+
+/* ===== menu no celular e ajustes de SEO ===== */
+nav.main .links{display:flex;align-items:center;gap:30px}
+.menu-bt{display:none}
+h1 .eyebrow{letter-spacing:.16em}
+.head h1{font-size:clamp(34px,4.6vw,56px);line-height:1.08}
+@media(max-width:980px){
+  nav.main{gap:10px}
+  .menu-bt{display:inline-flex;align-items:center;font:600 14px/1 var(--sans);color:#fff;background:none;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:12px 14px;min-height:44px;cursor:pointer}
+  nav.main .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--navy);padding:8px 24px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+  nav.main .links.aberto{display:flex}
+  nav.main .links a{padding:14px 0;font-size:17px;border-bottom:1px solid rgba(255,255,255,.1)}
+  nav.main .links a:last-child{border-bottom:0}
+}
+@media(max-width:640px){
+  header .wrap{gap:10px;padding:0 16px}
+  .brand img{height:27px}
+  nav.main .btn{padding:12px 14px;font-size:13px;white-space:nowrap}
+}
+/* página do pacote: tabela de preços rola dentro dela, sem alargar a tela */
+.pacote-layout>*{min-width:0}
+@media(max-width:980px){.pacote-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.pacote-layout .conteudo table{display:block;max-width:100%;overflow-x:auto}}
