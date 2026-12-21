@@ -27,7 +27,7 @@ var PM = (function(){
     var taxa = p.a_partir_de && p.a_partir_de.moeda !== "BRL" ? ", sem taxas" : "";
     return '<article class="pk">' +
       '<a class="foto" href="pacote.html?p=' + encodeURIComponent(p.slug) + '" tabindex="-1" aria-hidden="true">' +
-        '<img src="' + esc(p.imagem) + '" loading="lazy" alt="">' +
+        '<img src="' + esc(p.imagem) + '" loading="lazy" alt="' + esc(p.titulo) + '">' +
         '<span class="tag">' + (nacional(p) ? "Brasil" : "Internacional") + '</span></a>' +
       '<div class="corpo">' +
         '<h3>' + esc(p.titulo) + '</h3>' +
@@ -39,7 +39,14 @@ var PM = (function(){
       '</div></article>';
   }
 
-  function carrega(url){ return fetch(url, {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  /* pacote cuja saída já passou some do site sozinho, mesmo antes da atualização do dia 5 */
+  function carrega(url){
+    return fetch(url, {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+      var h = new Date(), hoje = h.getFullYear() + "-" + ("0" + (h.getMonth()+1)).slice(-2) + "-" + ("0" + h.getDate()).slice(-2);
+      d.pacotes = d.pacotes.filter(function(p){ return !p.saida_iso || p.saida_iso > hoje; });
+      return d;
+    });
+  }
 
   function home(gridId, totalId, atualId){
     var grid = document.getElementById(gridId);
@@ -100,7 +107,11 @@ var PM = (function(){
         alvo.innerHTML = '<section><div class="wrap"><h2>Este pacote não está mais disponível.</h2><p class="sub">Ele pode ter esgotado ou saído do ar. <a href="pacotes.html">Veja os pacotes à venda</a> ou fale com a Izabella.</p></div></section>';
         return;
       }
-      document.title = p.titulo + " | Pelo Mundo Viagens";
+      document.title = p.titulo + ", saída em " + data(p.saida_iso, p.saida) + " | Pelo Mundo Viagens";
+      var desc = "Pacote " + p.titulo + " com saída em " + data(p.saida_iso, p.saida) + ", a partir de " + preco(p.a_partir_de) + " por pessoa. Veja roteiro, hotéis e o que está incluso.";
+      document.querySelector('meta[name="description"]').setAttribute("content", desc);
+      var can = document.createElement("link"); can.rel = "canonical";
+      can.href = "https://pelomundoviagens.com/pacote.html?p=" + encodeURIComponent(p.slug); document.head.appendChild(can);
       var msg = "Oi, Izabella! Quero saber do pacote " + p.titulo + ", saída em " + data(p.saida_iso, p.saida) + ".";
       var inc = (p.incluso || []).map(function(i){ return "<li>" + esc(i.replace(/;\s*$/,"")) + "</li>"; }).join("");
       var gal = (p.galeria || []).slice(0,8).map(function(u){ return '<img src="' + esc(u) + '" loading="lazy" alt="" onerror="this.remove()">'; }).join("");
@@ -125,6 +136,15 @@ var PM = (function(){
           '<p class="aviso">Você fala direto com a Izabella pelo WhatsApp. Ela confirma a disponibilidade e tira as dúvidas antes de reservar.</p>' +
         '</aside></div></section>';
     }).catch(function(){ alvo.innerHTML = '<section><div class="wrap"><p class="sub">Não foi possível carregar o pacote agora.</p></div></section>'; });
+  }
+
+  /* menu no celular */
+  var bt = document.querySelector(".menu-bt"), menu = document.getElementById("menu");
+  if(bt && menu){
+    var abre = function(v){ menu.classList.toggle("aberto", v); bt.setAttribute("aria-expanded", v); bt.textContent = v ? "Fechar" : "Menu"; };
+    bt.addEventListener("click", function(){ abre(!menu.classList.contains("aberto")); });
+    menu.addEventListener("click", function(e){ if(e.target.closest("a")) abre(false); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && menu.classList.contains("aberto")){ abre(false); bt.focus(); } });
   }
 
   return {home:home, lista:lista, detalhe:detalhe, wa:wa};
