@@ -53,9 +53,13 @@ var PM = (function(){
     carrega("data/lista.json").then(function(d){
       var lim = new Date(Date.now() + 14*864e5).toISOString().slice(0,10);
       var futuros = d.pacotes.filter(function(p){ return (p.saida_iso || "9999") >= lim; });
+      /* os mais baratos, um por destino (sem isso os 3 internacionais seriam Buenos Aires) */
+      futuros = futuros.filter(function(p){ return p.a_partir_de; })
+        .sort(function(a,b){ return a.a_partir_de.valor - b.a_partir_de.valor; });
       var vistos = {}, inter = [], br = [];
       futuros.forEach(function(p){
-        var k = p.destino.split(/[–-]/)[0].trim().toLowerCase();
+        var k = (p.regioes || []).slice(-1)[0] || p.destino;
+        if(k === "Chile") k = "Santiago"; /* a NewIt marca Santiago dos dois jeitos */
         if(vistos[k]) return; vistos[k] = 1;
         (nacional(p) ? br : inter).push(p);
       });
