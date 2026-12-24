@@ -24,7 +24,6 @@ var PM = (function(){
 
   function card(p){
     var inc = (p.incluso || []).slice(0,2).map(function(i){ return "<li>" + esc(i.replace(/;\s*$/,"")) + "</li>"; }).join("");
-    var taxa = p.a_partir_de && p.a_partir_de.moeda !== "BRL" ? ", sem taxas" : "";
     return '<article class="pk">' +
       '<a class="foto" href="pacote.html?p=' + encodeURIComponent(p.slug) + '" tabindex="-1" aria-hidden="true">' +
         '<img src="' + esc(p.imagem) + '" loading="lazy" alt="' + esc(p.titulo) + '">' +
@@ -34,7 +33,7 @@ var PM = (function(){
         '<p class="meta">Saída em ' + esc(data(p.saida_iso, p.saida)) + (p.subtitulo ? " · " + esc(p.subtitulo) : "") + '</p>' +
         '<ul>' + inc + '</ul>' +
         '<div class="preco"><div><small>a partir de</small><strong>' + preco(p.a_partir_de) + '</strong>' +
-          '<span class="por">por pessoa em apto duplo' + taxa + '</span></div>' +
+          '<span class="por">por pessoa em apto duplo, sem taxas</span></div>' +
           '<a class="btn btn-dark" href="pacote.html?p=' + encodeURIComponent(p.slug) + '">Ver roteiro</a></div>' +
       '</div></article>';
   }
@@ -120,7 +119,6 @@ var PM = (function(){
       flut.href = wa(msg);
       var inc = (p.incluso || []).map(function(i){ return "<li>" + esc(i.replace(/;\s*$/,"")) + "</li>"; }).join("");
       var gal = (p.galeria || []).slice(0,8).map(function(u){ return '<img src="' + esc(u) + '" loading="lazy" alt="" onerror="this.remove()">'; }).join("");
-      var taxa = p.a_partir_de && p.a_partir_de.moeda !== "BRL" ? ", sem taxas" : "";
       alvo.innerHTML =
         '<div class="page-hero"><div class="bg"><img src="' + esc(p.imagem_topo || p.imagem) + '" alt=""></div><div class="wrap">' +
           '<a class="voltar" href="pacotes.html">← Todos os pacotes</a>' +
@@ -136,7 +134,7 @@ var PM = (function(){
           (p.pagamento_html ? '<h3>Forma de pagamento</h3>' + p.pagamento_html : '') +
           '<p class="aviso">Valores atualizados em ' + dataCurta(d.atualizado_em) + ', por pessoa, sujeitos a disponibilidade e confirmação na reserva.</p>' +
         '</div><aside class="sticky-preco"><small>a partir de</small><strong>' + preco(p.a_partir_de) + '</strong>' +
-          '<small>por pessoa em apto duplo' + taxa + '</small>' +
+          '<small>por pessoa em apto duplo, sem taxas</small>' +
           '<a class="btn btn-coral" href="' + wa(msg) + '" target="_blank" rel="noopener">Reservar com a Izabella</a>' +
           '<p class="aviso">Você fala direto com a Izabella pelo WhatsApp. Ela confirma a disponibilidade e tira as dúvidas antes de reservar.</p>' +
         '</aside></div></section>';
